@@ -179,7 +179,7 @@ export const SoilHealthScreen: React.FC<SoilHealthScreenProps> = ({ locale }) =>
   };
 
   return (
-    <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 animate-fade-in">
@@ -523,7 +523,7 @@ export const SoilHealthScreen: React.FC<SoilHealthScreenProps> = ({ locale }) =>
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
             {records.map((r) => {
               const isExpanded = expandedRecordId === r.id;
               const dateStr = new Date(r.createdAt).toLocaleDateString(

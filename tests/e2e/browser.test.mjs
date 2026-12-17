@@ -717,6 +717,72 @@ test('production browser flows, offline sounds and native camera lifecycle', { t
         await page.close();
       }
     });
+
+    await t.test('desktop layout fills the full viewport width across all screens', async () => {
+      const page = await newPage(chrome.port, origin, mockWebCamera);
+      try {
+        const screens = [
+          { name: 'Home', nav: '[aria-label="Home"]', ready: 'Check Water Quality' },
+          { name: 'Crop', nav: '[aria-label="Crop"]', ready: 'Crop Diagnosis' },
+          { name: 'Health', nav: '[aria-label="Health"]', ready: 'Symptoms' },
+          { name: 'Livestock', nav: '[aria-label="Livestock"]', ready: '9 Animal Sounds' },
+          { name: 'Map', nav: '[aria-label="Map"]', ready: 'GPS Pin' },
+          { name: 'Water Quality', drawer: 'Water Quality', ready: 'Water Safety Tips' },
+          { name: 'Farming Calendar', drawer: 'Farming Calendar', ready: 'Recommended to Plant' },
+          { name: 'Soil Health', drawer: 'Soil Health', ready: 'Soil Test Log' },
+          { name: 'Knowledge', drawer: 'Education / Knowledge', ready: 'All Guidance' },
+          { name: 'History', drawer: 'History', ready: 'saved diagnostic screenings' },
+          { name: 'Weather', drawer: 'Weather', ready: 'Open-Meteo' },
+          { name: 'Crop Disease Library', drawer: 'Crop Disease Library', ready: 'Plant Disease Library' },
+          { name: 'About', drawer: 'About SmartVillage', ready: 'Dual License' },
+        ];
+        for (const viewport of [
+          { width: 1440, height: 900, mobile: false },
+          { width: 1920, height: 1080, mobile: false },
+        ]) {
+          await page.send('Emulation.setDeviceMetricsOverride', { ...viewport, deviceScaleFactor: 1 });
+          for (const screen of screens) {
+            if (screen.nav) {
+              await page.click(screen.nav);
+            } else {
+              await page.click('[aria-label="Open menu"]');
+              const clicked = await page.evaluate(`(() => { const el = [...document.querySelectorAll('aside button')].find(b => b.innerText.includes(${JSON.stringify(screen.drawer)})); if (!el) return false; el.click(); return true; })()`);
+              assert.ok(clicked, `Could not open drawer item ${screen.drawer}`);
+            }
+            await page.waitFor(`document.body.innerText.toLowerCase().includes(${JSON.stringify(screen.ready.toLowerCase())})`);
+            const metrics = await page.evaluate(`(() => {
+              const clientWidth = document.documentElement.clientWidth;
+              const headerInner = document.querySelector('header > div').getBoundingClientRect();
+              const navInner = document.querySelector('nav.fixed > div').getBoundingClientRect();
+              const screenRoot = document.querySelector('main > div').getBoundingClientRect();
+              const mapEl = document.querySelector('.leaflet-container');
+              return {
+                clientWidth,
+                scrollWidth: document.documentElement.scrollWidth,
+                headerWidth: headerInner.width,
+                navWidth: navInner.width,
+                screenWidth: screenRoot.width,
+                mapHeight: mapEl ? mapEl.getBoundingClientRect().height : null,
+              };
+            })()`);
+            assert.ok(metrics.scrollWidth <= metrics.clientWidth, `${screen.name} at ${viewport.width}px should not overflow horizontally`);
+            assert.equal(Math.round(metrics.headerWidth), metrics.clientWidth, `${screen.name} header at ${viewport.width}px should span full width`);
+            assert.equal(Math.round(metrics.navWidth), metrics.clientWidth, `${screen.name} bottom nav at ${viewport.width}px should span full width`);
+            assert.equal(Math.round(metrics.screenWidth), metrics.clientWidth, `${screen.name} content at ${viewport.width}px should span full width`);
+            if (screen.name === 'Map') {
+              assert.ok(metrics.mapHeight >= 460, `Map height at ${viewport.width}x${viewport.height} should expand for desktop (got ${metrics.mapHeight})`);
+            }
+          }
+        }
+        // Mobile viewport still fits without horizontal overflow and keeps the fixed bottom nav.
+        await page.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+        await page.click('[aria-label="Home"]');
+        await page.waitFor("document.body.innerText.includes('Check Water Quality')");
+        assert.equal(await page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth'), true);
+      } finally {
+        await page.close();
+      }
+    });
   } finally {
     if (chrome) {
       if (chrome.child.exitCode === null) {

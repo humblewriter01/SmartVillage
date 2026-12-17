@@ -89,7 +89,7 @@ export const CropReferenceLibraryScreen: React.FC<CropReferenceLibraryScreenProp
   });
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-5">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 animate-fade-in">
@@ -141,7 +141,7 @@ export const CropReferenceLibraryScreen: React.FC<CropReferenceLibraryScreenProp
       </div>
 
       {/* Crop Categories Horizontal Scroll */}
-      <div className="flex items-center space-x-2 overflow-x-auto pb-1 text-xs">
+      <div className="flex items-center space-x-2 overflow-x-auto lg:flex-wrap lg:gap-2 lg:space-x-0 pb-1 text-xs">
         {CROP_REFERENCE_DATA.map((crop) => {
           const isSelected = selectedCropId === crop.id;
           return (
@@ -182,7 +182,7 @@ export const CropReferenceLibraryScreen: React.FC<CropReferenceLibraryScreenProp
       </div>
 
       {/* Disease Cards List */}
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 items-start">
         {filteredDiseases.map((disease) => {
           const isExpanded = expandedDiseaseId === disease.id;
 

@@ -636,7 +636,7 @@ export const HealthScreen: React.FC<HealthScreenProps> = ({ locale, onRecordSave
   // Render
   // ------------------------------------------------------------------
   return (
-    <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 animate-fade-in">
@@ -797,7 +797,7 @@ export const HealthScreen: React.FC<HealthScreenProps> = ({ locale, onRecordSave
         {resultSource === 'symptom' && (isNotRecognized ? notRecognizedCard : resultCard)}
 
         {/* Symptom Chips Grid — multi-select */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5 pt-1">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-1.5 sm:gap-2 pt-1">
           {TRIAGE_SYMPTOMS.map((symptom) => {
             const selected = isSymptomSelected(symptom.id);
             const label = locale === 'ha' ? symptom.labelHausa : symptom.label;

@@ -553,7 +553,7 @@ export const LivestockScreen: React.FC<LivestockScreenProps> = ({
   };
 
   return (
-    <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       <audio
         ref={animalAudioRef}
         preload="none"
@@ -722,7 +722,7 @@ export const LivestockScreen: React.FC<LivestockScreenProps> = ({
           )}
         </div>
 
-        <div className="space-y-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
           {selectedAnimal.commonSymptoms.map((sym, index) => {
             const isChecked = checkedSymptoms.includes(sym);
             const symHausa = selectedAnimal.commonSymptomsHausa[index] || sym;

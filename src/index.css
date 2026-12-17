@@ -13,6 +13,13 @@ html.native-camera-open #root {
 }
 
 @layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+  }
+
   body {
     background-color: #f6faf7;
     color: #173326;
