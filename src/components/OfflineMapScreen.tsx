@@ -118,10 +118,20 @@ export const OfflineMapScreen: React.FC<OfflineMapScreenProps> = ({ locale }) =>
       mapInstanceRef.current = map;
     }
 
+    const container = mapContainerRef.current;
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        mapInstanceRef.current?.invalidateSize();
+      });
+      resizeObserver.observe(container);
+    }
+
     // Auto-fetch GPS on initial screen load
     fetchGpsLocation(false);
 
     return () => {
+      resizeObserver?.disconnect();
       if (mapInstanceRef.current) {
         mapInstanceRef.current.remove();
         mapInstanceRef.current = null;
@@ -378,7 +388,7 @@ export const OfflineMapScreen: React.FC<OfflineMapScreenProps> = ({ locale }) =>
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-4 space-y-4">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 space-y-4">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 animate-fade-in flex items-center gap-2">
@@ -482,7 +492,7 @@ export const OfflineMapScreen: React.FC<OfflineMapScreenProps> = ({ locale }) =>
       )}
 
       {/* Filter Tabs */}
-      <div className="flex items-center space-x-2 overflow-x-auto pb-1 text-xs">
+      <div className="flex items-center space-x-2 overflow-x-auto sm:flex-wrap sm:gap-2 sm:space-x-0 sm:overflow-visible pb-1 text-xs">
         {[
           { id: 'all', label: t(locale, 'allPins'), icon: Filter },
           { id: 'crop_disease', label: t(locale, 'cropDiseasePin'), icon: Sprout },
@@ -510,12 +520,12 @@ export const OfflineMapScreen: React.FC<OfflineMapScreenProps> = ({ locale }) =>
       </div>
 
       {/* Leaflet Map Card */}
-      <div className="relative rounded-2xl overflow-hidden border border-emerald-200/80 shadow-sm bg-[#e5ece8] h-[360px] sm:h-[420px]">
+      <div className="relative rounded-2xl overflow-hidden border border-emerald-200/80 shadow-sm bg-[#e5ece8] h-[360px] sm:h-[480px] lg:h-[calc(100vh-21.5rem)] lg:min-h-[460px]">
         {/* Leaflet Map Div */}
         <div ref={mapContainerRef} className="w-full h-full z-10" />
 
         {/* Floating Instructions Banner */}
-        <div className="absolute top-2 left-2 right-2 z-20 pointer-events-none">
+        <div className="absolute top-2 left-14 right-2 z-20 pointer-events-none">
           <div className="bg-white/90 backdrop-blur text-[11px] text-slate-700 px-3 py-1.5 rounded-xl shadow-xs border border-slate-200/80 flex items-center justify-between">
             <span className="truncate">
               {locale === 'ha'

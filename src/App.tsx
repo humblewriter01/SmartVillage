@@ -392,7 +392,7 @@ export function App() {
 
       {/* Top Application Bar with Hamburger Menu Icon (☰) */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-emerald-100 shadow-2xs">
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-15 flex items-center justify-between">
+        <div className="w-full px-3 sm:px-6 lg:px-8 h-15 flex items-center justify-between">
           {/* Left: Hamburger menu + Logo & Title */}
           <div className="flex items-center space-x-1.5 sm:space-x-3">
             <button
@@ -470,7 +470,7 @@ export function App() {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 pb-24">
+      <main className="flex-1 w-full pb-24">
         {tab === 0 && (
           <HomeScreen
             locale={locale}
@@ -544,7 +544,7 @@ export function App() {
 
       {/* Bottom Sticky Navigation Bar: Responsive for both mobile and laptop */}
       <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200/80 shadow-lg">
-        <div className="max-w-4xl mx-auto px-2 sm:px-6">
+        <div className="w-full px-2 sm:px-6 lg:px-8">
           <div className="grid grid-cols-5 h-16 items-center">
             {bottomNavItems.map((item) => {
               const Icon = item.icon;

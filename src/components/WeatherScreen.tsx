@@ -130,7 +130,7 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-5">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -199,9 +199,9 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({
       </div>
 
       {/* Forecast list */}
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
         {forecast.length === 0 ? (
-          <div className="bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
+          <div className="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-slate-500">
             <CloudSun className="w-12 h-12 mx-auto text-slate-400 mb-2" />
             <p className="text-sm">{t(locale, 'noWeather')}</p>
           </div>
@@ -211,9 +211,9 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({
             return (
               <div
                 key={day.date}
-                className={`bg-white rounded-2xl p-4 border transition-all ${
+                className={`bg-white rounded-2xl p-4 border transition-all flex flex-col gap-3 ${
                   isToday
-                    ? 'border-emerald-300 ring-1 ring-emerald-200 shadow-sm'
+                    ? 'md:col-span-2 xl:col-span-3 border-emerald-300 ring-1 ring-emerald-200 shadow-sm'
                     : 'border-slate-200/80 shadow-2xs'
                 }`}
               >
@@ -263,7 +263,7 @@ export const WeatherScreen: React.FC<WeatherScreenProps> = ({
                 </div>
 
                 {/* Farming tip based on weather */}
-                <div className="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-600 flex items-start space-x-2">
+                <div className="mt-auto pt-2.5 border-t border-slate-100 text-xs text-slate-600 flex items-start space-x-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">
                     {t(locale, 'farmTip')}
                   </span>

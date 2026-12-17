@@ -73,7 +73,7 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-4">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -135,9 +135,9 @@ export const HistoryScreen: React.FC<HistoryScreenProps> = ({
       </div>
 
       {/* List */}
-      <div className="space-y-3 pt-1">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 pt-1 items-start">
         {filteredRecords.length === 0 ? (
-          <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 text-slate-500">
+          <div className="col-span-full bg-white rounded-2xl p-12 text-center border border-slate-200 text-slate-500">
             <History className="w-12 h-12 mx-auto text-slate-300 mb-2" />
             <p className="text-base font-semibold">{t(locale, 'noHistory')}</p>
             <p className="text-xs text-slate-400 mt-1">

@@ -582,7 +582,7 @@ export const HarvestCountdownCard: React.FC<HarvestCountdownCardProps> = ({
       )}
 
       {/* List of Tracked Plantings */}
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {plantings.map((p) => {
           const status = calculateStatus(p.plantingDate, p.maturityDays);
           const isSpeaking = isSpeakingId === p.id;

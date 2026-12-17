@@ -482,7 +482,7 @@ export const WaterQualityScreen: React.FC<WaterQualityScreenProps> = ({
   };
 
   return (
-    <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-4 space-y-4">
       <input
         ref={fileInputRef}
         type="file"
@@ -585,7 +585,7 @@ export const WaterQualityScreen: React.FC<WaterQualityScreenProps> = ({
               <p className="text-slate-800 font-extrabold text-xs sm:text-sm">
                 {locale === 'ha' ? 'Ɗauki ko loda hoton samfurin ruwa' : 'Take or upload a photo of your water sample'}
               </p>
-              <p className="text-[11px] text-slate-500 max-w-xs">
+              <p className="text-[11px] text-slate-500 max-w-md mx-auto">
                 {locale === 'ha'
                   ? 'Saka ruwa a kwano mai haske a gaban bango fari. Cika tsakiyar hoton da ruwa.'
                   : 'Place water in a clear container against a white background. Fill the centre of the frame with water.'}
@@ -760,7 +760,7 @@ export const WaterQualityScreen: React.FC<WaterQualityScreenProps> = ({
           )}
         </div>
 
-        <div className="grid grid-cols-3 gap-1.5" aria-label={locale === 'ha' ? 'Samfuran ruwa' : 'Water samples'}>
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 lg:gap-3" aria-label={locale === 'ha' ? 'Samfuran ruwa' : 'Water samples'}>
           {WATER_SAMPLES.map((sample) => {
             const isSelected = selectedSampleId === sample.id;
             const isSpeakingThis = speakingSampleId === sample.id;
@@ -828,7 +828,7 @@ export const WaterQualityScreen: React.FC<WaterQualityScreenProps> = ({
         <div className="grid grid-cols-1 gap-3">
           {/* WaterGuard 30-Minute Chlorination Timer */}
           <div className="p-3 bg-sky-50/70 border border-sky-200 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div className="max-w-md">
+            <div className="max-w-2xl">
               <div className="flex items-center space-x-1.5 font-bold text-xs text-sky-950">
                 <Clock className="w-4 h-4 text-sky-700" />
                 <span>{locale === 'ha' ? 'Awon Minti 30 na WaterGuard' : '30-Min WaterGuard Timer'}</span>
@@ -898,7 +898,7 @@ export const WaterQualityScreen: React.FC<WaterQualityScreenProps> = ({
         </div>
 
         {/* Tip Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
           {WATER_SAFETY_TIPS.map((tip) => {
             const isSpeakingThis = speakingTipId === tip.id;
             return (

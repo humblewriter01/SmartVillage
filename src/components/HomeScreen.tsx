@@ -126,7 +126,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   };
 
   return (
-    <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 animate-fade-in">
@@ -176,7 +176,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight">
             {t(locale, 'tagline')}
           </h1>
-          <p className="text-emerald-100 text-xs sm:text-sm leading-relaxed max-w-lg">
+          <p className="text-emerald-100 text-xs sm:text-sm leading-relaxed max-w-2xl">
             {locale === 'ha'
               ? 'Danna ko yi magana da murya domin duba amfanin gona, lafiya, ruwa, dabbobi da yanayin noma.'
               : 'Tap or speak in English or Hausa for crop health, symptom triage, water purity, livestock checks & maps.'}
@@ -257,7 +257,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       />
 
       {/* Grid of Primary Action Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
         {/* 1. Crop Disease Check */}
         <button
           onClick={() => onNavigate(1)}
@@ -375,7 +375,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         {/* 7. Soil Health & Moisture Tracker */}
         <button
           onClick={() => onNavigate(11)}
-          className="text-left bg-white hover:bg-lime-50/50 border border-lime-200/80 p-4 rounded-2xl shadow-xs transition-all active:scale-[0.99] flex items-center justify-between group cursor-pointer sm:col-span-2"
+          className="text-left bg-white hover:bg-lime-50/50 border border-lime-200/80 p-4 rounded-2xl shadow-xs transition-all active:scale-[0.99] flex items-center justify-between group cursor-pointer sm:col-span-2 lg:col-span-3 xl:col-span-2"
         >
           <div className="flex items-center space-x-3.5">
             <div className="p-3 bg-lime-700 text-white rounded-xl shadow-2xs">

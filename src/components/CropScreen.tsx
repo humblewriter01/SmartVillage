@@ -473,7 +473,7 @@ export const CropScreen: React.FC<CropScreenProps> = ({
   };
 
   return (
-    <div className="max-w-4xl lg:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-5">
       {/* Hidden File / Camera Inputs */}
       <input
         type="file"
@@ -617,7 +617,7 @@ export const CropScreen: React.FC<CropScreenProps> = ({
               </button>
             </div>
 
-            <div className="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none">
+            <div className="flex items-center space-x-2 overflow-x-auto lg:flex-wrap lg:gap-2 lg:space-x-0 pb-1 scrollbar-none">
               {CROP_REFERENCE_DATA.map((crop) => {
                 const isSelected = crop.id === selectedCropId;
                 return (
@@ -722,7 +722,7 @@ export const CropScreen: React.FC<CropScreenProps> = ({
                     ? `Ɗauki hoton ganyen ${selectedCropCategory.hausa_name} ko loda hoto (Zabi ne)`
                     : `Upload or take photo of ${selectedCropCategory.crop} leaf (Optional)`}
                 </p>
-                <p className="text-[11px] text-slate-500 max-w-xs">
+                <p className="text-[11px] text-slate-500 max-w-md mx-auto">
                   {locale === 'ha'
                     ? 'Ko ba tare da hoto ba, zaka iya danna \'Bincika Shuka\' domin duba lafiyarta da magunguna.'
                     : 'Even without a photo, you can click \'Analyze Crop\' to diagnose and view treatments.'}

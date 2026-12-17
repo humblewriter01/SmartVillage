@@ -234,7 +234,7 @@ export const PlantingCalendarScreen: React.FC<PlantingCalendarScreenProps> = ({ 
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-5">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg border border-slate-700 animate-fade-in">
@@ -267,7 +267,7 @@ export const PlantingCalendarScreen: React.FC<PlantingCalendarScreenProps> = ({ 
 
       {/* Month Horizontal Picker */}
       <div className="bg-white rounded-2xl p-3 border border-emerald-100 shadow-sm">
-        <div className="flex items-center space-x-1.5 overflow-x-auto pb-1">
+        <div className="flex items-stretch space-x-1.5 overflow-x-auto lg:grid lg:grid-cols-12 lg:gap-1.5 lg:space-x-0 lg:overflow-visible pb-1">
           {MONTHS.map((m) => {
             const isSelected = selectedMonth === m.num;
             const isCurrentRealMonth = new Date().getMonth() + 1 === m.num;
@@ -276,7 +276,7 @@ export const PlantingCalendarScreen: React.FC<PlantingCalendarScreenProps> = ({ 
               <button
                 key={m.num}
                 onClick={() => setSelectedMonth(m.num)}
-                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex flex-col items-center min-w-[54px] border ${
+                className={`px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap flex flex-col items-center justify-center min-w-[54px] border ${
                   isSelected
                     ? 'bg-emerald-700 text-white border-emerald-700 shadow-2xs'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
@@ -354,7 +354,7 @@ export const PlantingCalendarScreen: React.FC<PlantingCalendarScreenProps> = ({ 
         </h3>
 
         {activePlantingCrops.length > 0 ? (
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
             {activePlantingCrops.map((crop) => {
               const startDateInfo = getPlantingStartDate(crop, selectedMonth);
               const hasReminder = Boolean(reminders[crop.id]);
@@ -363,10 +363,10 @@ export const PlantingCalendarScreen: React.FC<PlantingCalendarScreenProps> = ({ 
                 <div
                   key={crop.id}
                   onClick={() => setSelectedCrop(crop)}
-                  className="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 hover:border-emerald-300 shadow-sm cursor-pointer transition-all space-y-3"
+                  className="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-100 hover:border-emerald-300 shadow-sm cursor-pointer transition-all flex flex-col gap-3"
                 >
-                  <div className="flex items-center justify-between">
-                    <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
                       <h4 className="font-extrabold text-base text-slate-800">
                         {crop.name}{' '}
                         <span className="text-xs font-normal text-emerald-700">
@@ -377,7 +377,7 @@ export const PlantingCalendarScreen: React.FC<PlantingCalendarScreenProps> = ({ 
                         Ideal Rainfall: {crop.idealRainfall} • Temp: {crop.idealTemp}
                       </span>
                     </div>
-                    <span className="text-xs font-bold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full">
+                    <span className="text-xs font-bold px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full whitespace-nowrap shrink-0">
                       {locale === 'ha' ? 'Lokacin Shuka' : 'Planting Window'}
                     </span>
                   </div>
@@ -401,7 +401,7 @@ export const PlantingCalendarScreen: React.FC<PlantingCalendarScreenProps> = ({ 
                   </div>
 
                   {/* Planting Start Date & Set/Cancel Reminder Button */}
-                  <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+                  <div className="mt-auto pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
                     <div className="flex items-center space-x-1.5 text-xs text-slate-600 font-semibold">
                       <CalendarIcon className="w-3.5 h-3.5 text-emerald-600" />
                       <span>

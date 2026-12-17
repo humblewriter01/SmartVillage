@@ -435,7 +435,11 @@ export const HomeHarvestCountdown: React.FC<HomeHarvestCountdownProps> = ({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 gap-3 ${
+            plantings.length >= 3 ? 'xl:grid-cols-3' : ''
+          }`}
+        >
           {plantings.map((p) => {
             const status = calculateCountdown(p.plantingDate, p.maturityDays);
             const isSpeaking = speakingCropId === p.id;

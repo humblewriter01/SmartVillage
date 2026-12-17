@@ -44,7 +44,7 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ locale, onNavigateBack
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Top Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
@@ -122,7 +122,7 @@ export const AboutScreen: React.FC<AboutScreenProps> = ({ locale, onNavigateBack
                   v{version}
                 </span>
               </div>
-              <p className="text-emerald-200 text-xs sm:text-sm font-medium leading-relaxed max-w-xl">
+              <p className="text-emerald-200 text-xs sm:text-sm font-medium leading-relaxed max-w-3xl">
                 {locale === 'ha'
                   ? "Manhaja mai aiki ba tare da intanet ba domin lafiyar gonaki, iyalai, da al'ummar karkara a Najeriya."
                   : 'Offline-first app for healthier farms, families, and communities in rural Nigeria.'}
